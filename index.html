@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dhruvi | Developer Portfolio</title>
+<meta name="claude:search" content="Dhruvi’s developer portfolio styled as a SQL database console. Pick a table or type a query to browse projects, skills, about and contact as result rows.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%230e0d11'/><path d='M2 1h3l1 1v4l-1 1H2z' fill='%23b99be0'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#000;--panel:#0b0b0b;--ink:#f2f2f2;--dim:#999;--line:#333;--acc:#fff}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#fff;--panel:#fff;--ink:#111;--dim:#555;--line:#ccc;--acc:#000}}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#111;--dim:#555;--line:#ccc;--acc:#000}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.6 'IBM Plex Mono',monospace;padding:16px}
+.app{max-width:1040px;margin:auto;border:1px solid var(--line);background:var(--panel)}
+header,footer{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap}
+footer{border:0;border-top:1px solid var(--line);color:var(--dim)}
+h1{font-size:1.1rem}header span{color:var(--dim)}
+.main{display:grid;grid-template-columns:180px minmax(0,1fr)}
+aside{border-right:1px solid var(--line);padding:12px}
+button,input{font:inherit;color:inherit;background:none;border:1px solid var(--line)}
+button{cursor:pointer;padding:6px 10px}
+aside button{display:block;width:100%;text-align:left;border-color:transparent}
+button:hover,button[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
+.work{padding:16px;min-width:0}
+form{display:flex;gap:8px}input{flex:1;min-width:0;padding:8px}
+.status{color:var(--dim);margin:12px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--acc)}
+a{color:var(--acc)}
+@media(max-width:640px){.main{grid-template-columns:1fr}aside{border:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>dhruvi.db</h1><span>Mathematics &amp; Computing · PEC. Building intelligent systems with technology, data and mathematics.</span></header>
+<div class="main">
+<aside aria-label="Tables"><p class="status">TABLES</p></aside>
+<main class="work">
+<form><input aria-label="SQL query" spellcheck="false"><button>▶ Run</button></form>
+<p class="status" role="status"></p>
+<div class="scroll"><table></table></div>
+</main>
+</div>
+<footer><a href="https://github.com/catscaw" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/dhruvii7" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:dhruvi786garg@gmail.com">Email</a><span>© 2026 Dhruvi</span></footer>
+</div>
+<script>
+const db={
+projects:[['name','what it does','stack'],
+['FlowSense','Wrong-way driving detection, traffic flow analysis, Kalman filtering, live dashboard','Computer vision, AI'],
+['Video-to-Face Collage','On-device face detection, recognition and clustering','Android, MobileFaceNet'],
+['Stock Market Analytics','Dashboard for trends and risk, with automated ETL','Python, SQL, Pandas, Plotly'],
+['AI Social Media Analytics','Sentiment, network and trend analysis','AI, NLP, backend'],
+['Real-time Kanban','Live multi-user boards with O(1) reordering writes','Go, React, PostgreSQL, WebSockets'],
+['Payment backend','Idempotent payment REST APIs with unit tests','Go, PostgreSQL, Docker'],
+['Matching engine','Price-time priority, 100,000+ simulated orders','C++, STL'],
+['Option pricing','Monte Carlo pricing of European options','Python, NumPy']],
+skills:[['category','items'],['Languages','C++, Python, Go, JavaScript, TypeScript, SQL'],['Frontend','React, Next.js, Tailwind CSS'],['Backend','REST APIs, WebSockets'],['Databases','PostgreSQL, MySQL, SQLite'],['Data and AI','Pandas, NumPy, Plotly, PyTorch'],['Tools','Git, GitHub, Docker']],
+about:[['field','value'],['bio','I love solving complex problems and building useful, creative things.'],['education','B.Tech, Mathematics and Computing, Punjab Engineering College, 2024–2028'],['interests','AI and software engineering']],
+achievements:[['title','detail'],['Achievers’ Award 2026','Academic performance and technical contributions'],['Chess captain','PEC Girls’ team, ITUSA silver medal'],['Problem solving','200+ DSA problems, Codeforces competitor'],['NPTEL','Intro to Machine Learning, Elite + Silver']],
+contact:[['channel','address'],['email','dhruvi786garg@gmail.com'],['github','github.com/catscaw'],['linkedin','linkedin.com/in/dhruvii7']]};
+const $=q=>document.querySelector(q),input=$('input'),status=$('[role=status]'),table=$('table');
+function run(q){
+const m=q.trim().match(/^select\s+\*\s+from\s+(\w+)\s*;?$/i),name=m&&m[1].toLowerCase(),t=Object.hasOwn(db,name)&&db[name];
+table.textContent='';
+document.querySelectorAll('aside button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===name));
+if(!t){status.textContent='Error: try SELECT * FROM projects; (tables: '+Object.keys(db).join(', ')+')';return}
+status.textContent=(t.length-1)+' rows returned';
+t.forEach((row,i)=>{const tr=table.insertRow();row.forEach(v=>{const c=document.createElement(i?'td':'th');c.textContent=v;tr.append(c)})})}
+const open=n=>{input.value='SELECT * FROM '+n+';';run(input.value)};
+Object.keys(db).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>open(n);$('aside').append(b)});
+$('form').onsubmit=e=>{e.preventDefault();run(input.value)};
+open('projects');
+</script>
+</body>
+</html>
